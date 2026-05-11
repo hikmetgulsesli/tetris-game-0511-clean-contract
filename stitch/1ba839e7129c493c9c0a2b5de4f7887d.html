@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tetris Pro - Main Menu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#191c1e",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-high": "#232a3a",
+                        "primary-container": "#0f172a",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "outline": "#909097",
+                        "surface-tint": "#bec6e0",
+                        "on-surface": "#dce2f7",
+                        "surface-container-highest": "#2e3545",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "on-tertiary": "#233144",
+                        "inverse-on-surface": "#293040",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "secondary-fixed": "#e0e3e5",
+                        "surface-dim": "#0c1322",
+                        "secondary-container": "#464a4b",
+                        "outline-variant": "#45464d",
+                        "on-secondary-container": "#b6b9bb",
+                        "surface-container-lowest": "#070e1d",
+                        "surface-container": "#191f2f",
+                        "surface": "#0c1322",
+                        "on-primary": "#283044",
+                        "error": "#ffb4ab",
+                        "secondary": "#c4c7c9",
+                        "background": "#0c1322",
+                        "on-primary-container": "#798098",
+                        "error-container": "#93000a",
+                        "primary": "#bec6e0",
+                        "on-tertiary-container": "#738298",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-container": "#09182a",
+                        "on-secondary": "#2d3133",
+                        "surface-container-low": "#141b2b",
+                        "inverse-primary": "#565e74",
+                        "tertiary": "#b9c7e0",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#dce2f7",
+                        "surface-variant": "#2e3545",
+                        "on-secondary-fixed-variant": "#444749",
+                        "inverse-surface": "#dce2f7",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-surface-variant": "#c6c6cd",
+                        "surface-bright": "#323949"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "unit": "4px",
+                        "stack-md": "16px",
+                        "matrix-gap": "2px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "stat-value": ["JetBrains Mono"],
+                        "display-score": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "stat-value": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-score": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .matrix-bg {
+            background-image: 
+                linear-gradient(to right, rgba(69, 70, 77, 0.15) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(69, 70, 77, 0.15) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: center top;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<nav class="bg-surface dark:bg-surface text-primary dark:text-primary fixed top-0 w-full z-50 border-b-2 border-outline-variant flex justify-between items-center px-container-padding h-16">
+<div class="font-headline-lg text-headline-lg font-bold tracking-tighter text-primary dark:text-primary">TETRIS PRO</div>
+<div class="hidden md:flex space-x-8 h-full items-end">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm uppercase scale-95 transition-transform duration-100" href="#">Arena</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm uppercase hover:bg-surface-container-highest hover:text-on-surface transition-colors pb-1 border-b-2 border-transparent" href="#">Sprint</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm uppercase hover:bg-surface-container-highest hover:text-on-surface transition-colors pb-1 border-b-2 border-transparent" href="#">Marathon</a>
+</div>
+<div class="flex space-x-4 items-center">
+<button aria-label="settings" class="material-symbols-outlined text-on-surface-variant hover:text-on-surface transition-colors">settings</button>
+<button aria-label="pause" class="material-symbols-outlined text-on-surface-variant hover:text-on-surface transition-colors">pause</button>
+</div>
+</nav>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="bg-surface-container dark:bg-surface-container hidden md:flex flex-col h-screen fixed left-0 top-0 pt-20 w-64 border-r-2 border-outline-variant z-40">
+<div class="px-6 pb-6">
+<h2 class="font-headline-lg text-headline-lg text-primary">PRO CIRCUIT</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-unit">Global Rank: #422</p>
+</div>
+<div class="flex flex-col flex-1">
+<a class="flex items-center px-6 py-4 bg-primary-container text-on-primary-container font-bold border-l-4 border-primary translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined mr-4" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-sm text-label-sm uppercase">Home</span>
+</a>
+<a class="flex items-center px-6 py-4 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined mr-4">leaderboard</span>
+<span class="font-label-sm text-label-sm uppercase">Rankings</span>
+</a>
+<a class="flex items-center px-6 py-4 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined mr-4">videocam</span>
+<span class="font-label-sm text-label-sm uppercase">Replays</span>
+</a>
+<a class="flex items-center px-6 py-4 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined mr-4">settings</span>
+<span class="font-label-sm text-label-sm uppercase">Settings</span>
+</a>
+</div>
+<div class="p-6">
+<button class="w-full py-3 border-2 border-primary text-primary font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary hover:text-surface-container transition-colors">UPGRADE PRO</button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 bg-primary-container relative flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] overflow-hidden matrix-bg pb-24 md:pb-0">
+<!-- Subtle Background Tetromino Accents -->
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<div class="absolute top-1/4 left-1/4 w-[32px] h-[128px] border-2 border-primary shadow-[0_0_8px_rgba(190,198,224,0.5)] transform -rotate-90"></div>
+<div class="absolute bottom-1/3 right-1/4 w-[64px] h-[64px] border-2 border-tertiary shadow-[0_0_8px_rgba(185,199,224,0.5)]"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center w-full max-w-md px-container-padding">
+<!-- Title -->
+<h1 class="font-display-score text-display-score text-on-surface mb-stack-lg text-center drop-shadow-md">TETRIS PRO</h1>
+<!-- High Score Card -->
+<div class="w-full flex flex-col items-center mb-stack-lg border-2 border-outline-variant bg-surface-container/80 backdrop-blur-md p-6">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-unit">High Score</span>
+<span class="font-stat-value text-stat-value text-on-surface tracking-widest">1,042,990</span>
+</div>
+<!-- Primary Actions -->
+<div class="w-full flex flex-col gap-stack-sm">
+<button class="w-full py-4 border-2 border-outline-variant bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase tracking-widest hover:bg-on-surface hover:text-surface-container-lowest transition-colors">Start Game</button>
+<button class="w-full py-4 border-2 border-outline-variant bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase tracking-widest hover:bg-on-surface hover:text-surface-container-lowest transition-colors">Controls</button>
+<button class="w-full py-4 border-2 border-outline-variant bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase tracking-widest hover:bg-on-surface hover:text-surface-container-lowest transition-colors">Settings</button>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container-highest dark:bg-surface-container-highest md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe border-t-2 border-outline-variant rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-lg px-6 py-1 scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">Play</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">Social</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">Vault</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

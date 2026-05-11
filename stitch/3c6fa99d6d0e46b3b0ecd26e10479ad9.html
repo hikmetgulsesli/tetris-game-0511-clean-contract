@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tetris Pro - Arena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-secondary-fixed": "#191c1e",
+                            "on-primary-fixed": "#131b2e",
+                            "tertiary-fixed": "#d5e3fd",
+                            "on-primary-fixed-variant": "#3f465c",
+                            "surface-container-high": "#232a3a",
+                            "primary-container": "#0f172a",
+                            "tertiary-fixed-dim": "#b9c7e0",
+                            "outline": "#909097",
+                            "surface-tint": "#bec6e0",
+                            "on-surface": "#dce2f7",
+                            "surface-container-highest": "#2e3545",
+                            "secondary-fixed-dim": "#c4c7c9",
+                            "on-tertiary": "#233144",
+                            "inverse-on-surface": "#293040",
+                            "on-tertiary-fixed-variant": "#3a485c",
+                            "secondary-fixed": "#e0e3e5",
+                            "surface-dim": "#0c1322",
+                            "secondary-container": "#464a4b",
+                            "outline-variant": "#45464d",
+                            "on-secondary-container": "#b6b9bb",
+                            "surface-container-lowest": "#070e1d",
+                            "surface-container": "#191f2f",
+                            "surface": "#0c1322",
+                            "on-primary": "#283044",
+                            "error": "#ffb4ab",
+                            "secondary": "#c4c7c9",
+                            "background": "#0c1322",
+                            "on-primary-container": "#798098",
+                            "error-container": "#93000a",
+                            "primary": "#bec6e0",
+                            "on-tertiary-container": "#738298",
+                            "on-tertiary-fixed": "#0d1c2f",
+                            "primary-fixed": "#dae2fd",
+                            "tertiary-container": "#09182a",
+                            "on-secondary": "#2d3133",
+                            "surface-container-low": "#141b2b",
+                            "inverse-primary": "#565e74",
+                            "tertiary": "#b9c7e0",
+                            "on-error-container": "#ffdad6",
+                            "on-background": "#dce2f7",
+                            "surface-variant": "#2e3545",
+                            "on-secondary-fixed-variant": "#444749",
+                            "inverse-surface": "#dce2f7",
+                            "on-error": "#690005",
+                            "primary-fixed-dim": "#bec6e0",
+                            "on-surface-variant": "#c6c6cd",
+                            "surface-bright": "#323949"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "container-padding": "24px",
+                            "stack-sm": "8px",
+                            "stack-lg": "32px",
+                            "unit": "4px",
+                            "stack-md": "16px",
+                            "matrix-gap": "2px"
+                    },
+                    "fontFamily": {
+                            "body-md": ["Hanken Grotesk"],
+                            "headline-lg": ["Hanken Grotesk"],
+                            "stat-value": ["JetBrains Mono"],
+                            "display-score": ["Hanken Grotesk"],
+                            "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                            "stat-value": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "display-score": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(20, 1fr);
+            gap: 2px;
+            aspect-ratio: 1 / 2;
+        }
+        .tetromino-t {
+            background-color: #A855F7;
+            box-shadow: 0 0 4px #A855F7;
+        }
+        .tetromino-j {
+            background-color: #3B82F6;
+            box-shadow: 0 0 4px #3B82F6;
+        }
+        .tetromino-l {
+            background-color: #F97316;
+            box-shadow: 0 0 4px #F97316;
+        }
+        .tetromino-i {
+            background-color: #06B6D4;
+            box-shadow: 0 0 4px #06B6D4;
+        }
+        .tetromino-ghost {
+            border: 2px solid #334155;
+            background-color: transparent;
+        }
+        .empty-cell {
+            background-color: transparent;
+            border: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface border-b-2 border-outline-variant flex justify-between items-center w-full px-container-padding h-16 sticky top-0 z-40">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-lg text-headline-lg font-bold tracking-tighter text-primary dark:text-primary">TETRIS PRO</h1>
+<nav class="hidden md:flex gap-6">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">Arena</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-highest hover:text-on-surface transition-colors pb-1 border-b-2 border-transparent" href="#">Sprint</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-highest hover:text-on-surface transition-colors pb-1 border-b-2 border-transparent" href="#">Marathon</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 text-primary dark:text-primary">
+<button class="p-2 rounded hover:bg-surface-container-highest transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 rounded hover:bg-surface-container-highest transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">pause</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1 relative w-full max-w-[1440px] mx-auto">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] fixed left-0 top-16 w-64 bg-surface-container dark:bg-surface-container border-r-2 border-outline-variant z-30">
+<div class="p-6 border-b-2 border-outline-variant/30">
+<h2 class="font-headline-lg text-[20px] leading-tight font-bold text-primary tracking-tighter">PRO CIRCUIT</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Global Rank: #422</p>
+</div>
+<nav class="flex-1 py-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-6 py-3 bg-primary-container text-on-primary-container font-bold border-l-4 border-primary hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 border-l-4 border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-sm text-label-sm">Rankings</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 border-l-4 border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined">videocam</span>
+<span class="font-label-sm text-label-sm">Replays</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 border-l-4 border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<div class="p-6 mt-auto">
+<button class="w-full py-3 px-4 border-2 border-[#334155] bg-[#111827] hover:bg-[#F8FAFC] hover:text-[#0F172A] text-on-surface font-label-sm text-label-sm transition-colors uppercase tracking-wider">
+                    UPGRADE PRO
+                </button>
+</div>
+</aside>
+<!-- Main Game Area -->
+<main class="flex-1 flex flex-col items-center justify-center p-container-padding pb-[80px] md:pb-container-padding md:ml-64 bg-primary-container min-h-full">
+<!-- Game Container (3 Columns Desktop, Stacked Mobile) -->
+<div class="flex flex-col md:flex-row items-start justify-center gap-container-padding w-full max-w-4xl">
+<!-- Left Sidebar: Hold -->
+<div class="w-full md:w-32 flex flex-row md:flex-col gap-stack-lg order-2 md:order-1 items-start md:items-end justify-between md:justify-start">
+<div class="flex flex-col gap-stack-sm w-24">
+<h3 class="font-label-sm text-label-sm text-[#334155] uppercase text-center md:text-right">Hold</h3>
+<div class="aspect-square bg-surface border-2 border-[#334155] p-2 flex items-center justify-center rounded">
+<!-- Held Piece (I) -->
+<div class="grid grid-cols-4 grid-rows-4 gap-[2px] w-full h-full">
+<div class="col-start-1 row-start-2 w-full h-full tetromino-i"></div>
+<div class="col-start-2 row-start-2 w-full h-full tetromino-i"></div>
+<div class="col-start-3 row-start-2 w-full h-full tetromino-i"></div>
+<div class="col-start-4 row-start-2 w-full h-full tetromino-i"></div>
+</div>
+</div>
+</div>
+<!-- Left Stats (Desktop only, move to bottom on mobile maybe, or hide) -->
+<div class="hidden md:flex flex-col gap-stack-sm items-end text-right w-full">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-[#334155]">Lines</span>
+<span class="font-stat-value text-stat-value text-[#F8FAFC]">142</span>
+</div>
+<div class="flex flex-col mt-4">
+<span class="font-label-sm text-label-sm text-[#334155]">Time</span>
+<span class="font-stat-value text-stat-value text-[#F8FAFC]">04:12</span>
+</div>
+</div>
+</div>
+<!-- Center: The Matrix -->
+<div class="w-full max-w-[300px] sm:max-w-[350px] md:w-auto order-1 md:order-2 flex-shrink-0 mx-auto">
+<div class="bg-surface border-4 border-[#334155] rounded-sm p-[2px] relative shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<!-- Matrix Grid -->
+<div class="matrix-grid w-[260px] sm:w-[300px]">
+<!-- Generate empty cells for top rows -->
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<!-- Active Piece (T) falling -->
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div>
+<div class="tetromino-t"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="tetromino-t"></div>
+<div class="tetromino-t"></div>
+<div class="tetromino-t"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<!-- Ghost Piece -->
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="tetromino-ghost"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="empty-cell"></div>
+<!-- Stacked pieces -->
+<div class="empty-cell"></div>
+<div class="tetromino-j"></div><div class="empty-cell"></div><div class="tetromino-ghost"></div><div class="tetromino-ghost"></div><div class="tetromino-ghost"></div><div class="empty-cell"></div><div class="empty-cell"></div><div class="tetromino-l"></div><div class="empty-cell"></div>
+<div class="empty-cell"></div>
+<div class="tetromino-j"></div><div class="tetromino-j"></div><div class="tetromino-j"></div><div class="empty-cell"></div><div class="tetromino-i"></div><div class="tetromino-i"></div><div class="tetromino-i"></div><div class="tetromino-l"></div><div class="tetromino-l"></div>
+<div class="tetromino-t"></div><div class="tetromino-t"></div><div class="tetromino-t"></div><div class="empty-cell"></div><div class="tetromino-j"></div><div class="tetromino-j"></div><div class="empty-cell"></div><div class="tetromino-l"></div><div class="tetromino-l"></div><div class="tetromino-l"></div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Next Queue & Main Stats -->
+<div class="w-full md:w-32 flex flex-row md:flex-col gap-stack-lg order-3 items-start justify-between md:justify-start">
+<div class="flex flex-col gap-stack-sm w-24">
+<h3 class="font-label-sm text-label-sm text-[#334155] uppercase text-center md:text-left">Next</h3>
+<div class="flex flex-col gap-2">
+<!-- Immediate Next (100% scale) -->
+<div class="aspect-square bg-surface border-2 border-[#334155] p-2 flex items-center justify-center rounded">
+<div class="grid grid-cols-4 grid-rows-4 gap-[2px] w-full h-full">
+<div class="col-start-1 row-start-2 w-full h-full tetromino-j"></div>
+<div class="col-start-1 row-start-3 w-full h-full tetromino-j"></div>
+<div class="col-start-2 row-start-3 w-full h-full tetromino-j"></div>
+<div class="col-start-3 row-start-3 w-full h-full tetromino-j"></div>
+</div>
+</div>
+<!-- Queue 2 (70% scale) -->
+<div class="aspect-square bg-surface/50 border border-[#334155]/50 p-2 flex items-center justify-center rounded scale-75 transform origin-top">
+<div class="grid grid-cols-4 grid-rows-4 gap-[2px] w-full h-full">
+<div class="col-start-2 row-start-2 w-full h-full tetromino-l"></div>
+<div class="col-start-3 row-start-2 w-full h-full tetromino-l"></div>
+<div class="col-start-2 row-start-3 w-full h-full tetromino-l"></div>
+<div class="col-start-3 row-start-3 w-full h-full tetromino-l"></div>
+</div>
+</div>
+<!-- Queue 3 (70% scale) -->
+<div class="aspect-square bg-surface/50 border border-[#334155]/50 p-2 flex items-center justify-center rounded scale-75 transform origin-top -mt-4">
+<div class="grid grid-cols-4 grid-rows-4 gap-[2px] w-full h-full">
+<div class="col-start-2 row-start-2 w-full h-full tetromino-t"></div>
+<div class="col-start-1 row-start-3 w-full h-full tetromino-t"></div>
+<div class="col-start-2 row-start-3 w-full h-full tetromino-t"></div>
+<div class="col-start-3 row-start-3 w-full h-full tetromino-t"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Stats -->
+<div class="flex flex-col gap-stack-md w-full">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-[#334155]">Score</span>
+<span class="font-display-score text-display-score text-[#F8FAFC]">14,200</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-[#334155]">Level</span>
+<span class="font-stat-value text-stat-value text-[#06B6D4]">12</span>
+</div>
+<!-- Mobile extra stats to keep layout balanced if needed -->
+<div class="flex md:hidden flex-col">
+<span class="font-label-sm text-label-sm text-[#334155]">Lines</span>
+<span class="font-stat-value text-stat-value text-[#F8FAFC]">142</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-highest dark:bg-surface-container-highest rounded-t-xl border-t-2 border-outline-variant">
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-lg px-6 py-1 scale-95 transition-transform duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]">play_arrow</span>
+<span class="font-label-sm text-label-sm mt-1">Play</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="font-label-sm text-label-sm mt-1">Social</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[24px]">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Vault</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
