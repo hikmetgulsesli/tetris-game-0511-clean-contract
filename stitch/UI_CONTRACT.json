@@ -1,0 +1,869 @@
+[
+  {
+    "screenId": "e5bd5d8de4d0448dbab29c0649258376",
+    "screenTitle": "Tetris - Paused",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "Resume",
+        "line": 181
+      },
+      {
+        "type": "button",
+        "label": "Restart",
+        "line": 186
+      },
+      {
+        "type": "button",
+        "label": "Main Menu",
+        "line": 190
+      },
+      {
+        "type": "button",
+        "label": "Quick",
+        "line": 197
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Resume",
+        "line": 181
+      },
+      {
+        "type": "button",
+        "label": "Restart",
+        "line": 186
+      },
+      {
+        "type": "button",
+        "label": "Main Menu",
+        "line": 190
+      },
+      {
+        "type": "button",
+        "label": "Quick",
+        "line": 197
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 4,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "a932c22512874205b800729d784edc28",
+    "screenTitle": "Tetris - Settings",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "Back to Arena",
+        "line": 142
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Back to Arena",
+        "line": 142
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 1,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "3c6fa99d6d0e46b3b0ecd26e10479ad9",
+    "screenTitle": "Tetris - Game Board",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "Arena",
+        "href": "#",
+        "line": 137
+      },
+      {
+        "type": "link",
+        "label": "Sprint",
+        "href": "#",
+        "line": 138
+      },
+      {
+        "type": "link",
+        "label": "Marathon",
+        "href": "#",
+        "line": 139
+      },
+      {
+        "type": "link",
+        "label": "Home",
+        "href": "#",
+        "line": 159
+      },
+      {
+        "type": "link",
+        "label": "Rankings",
+        "href": "#",
+        "line": 163
+      },
+      {
+        "type": "link",
+        "label": "Replays",
+        "href": "#",
+        "line": 167
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 171
+      },
+      {
+        "type": "link",
+        "label": "Play",
+        "href": "#",
+        "line": 308
+      },
+      {
+        "type": "link",
+        "label": "Social",
+        "href": "#",
+        "line": 312
+      },
+      {
+        "type": "link",
+        "label": "Vault",
+        "href": "#",
+        "line": 316
+      },
+      {
+        "type": "link",
+        "label": "Profile",
+        "href": "#",
+        "line": 320
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 143
+      },
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 146
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 177
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "Arena",
+        "href": "#",
+        "line": 137
+      },
+      {
+        "type": "link",
+        "label": "Sprint",
+        "href": "#",
+        "line": 138
+      },
+      {
+        "type": "link",
+        "label": "Marathon",
+        "href": "#",
+        "line": 139
+      },
+      {
+        "type": "link",
+        "label": "Home",
+        "href": "#",
+        "line": 159
+      },
+      {
+        "type": "link",
+        "label": "Rankings",
+        "href": "#",
+        "line": 163
+      },
+      {
+        "type": "link",
+        "label": "Replays",
+        "href": "#",
+        "line": 167
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 171
+      },
+      {
+        "type": "link",
+        "label": "Play",
+        "href": "#",
+        "line": 308
+      },
+      {
+        "type": "link",
+        "label": "Social",
+        "href": "#",
+        "line": 312
+      },
+      {
+        "type": "link",
+        "label": "Vault",
+        "href": "#",
+        "line": 316
+      },
+      {
+        "type": "link",
+        "label": "Profile",
+        "href": "#",
+        "line": 320
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 143
+      },
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 146
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 177
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 14,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "125f2a6a83ad491082c75450d229406f",
+    "screenTitle": "Tetris - Controls Help",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "close",
+        "line": 107
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "close",
+        "line": 107
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 1,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "1ba839e7129c493c9c0a2b5de4f7887d",
+    "screenTitle": "Tetris - Main Menu",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "Arena",
+        "href": "#",
+        "line": 114
+      },
+      {
+        "type": "link",
+        "label": "Sprint",
+        "href": "#",
+        "line": 115
+      },
+      {
+        "type": "link",
+        "label": "Marathon",
+        "href": "#",
+        "line": 116
+      },
+      {
+        "type": "link",
+        "label": "Home",
+        "href": "#",
+        "line": 131
+      },
+      {
+        "type": "link",
+        "label": "Rankings",
+        "href": "#",
+        "line": 135
+      },
+      {
+        "type": "link",
+        "label": "Replays",
+        "href": "#",
+        "line": 139
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 143
+      },
+      {
+        "type": "link",
+        "label": "Play",
+        "href": "#",
+        "line": 178
+      },
+      {
+        "type": "link",
+        "label": "Social",
+        "href": "#",
+        "line": 182
+      },
+      {
+        "type": "link",
+        "label": "Vault",
+        "href": "#",
+        "line": 186
+      },
+      {
+        "type": "link",
+        "label": "Profile",
+        "href": "#",
+        "line": 190
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 119
+      },
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 120
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 149
+      },
+      {
+        "type": "button",
+        "label": "Start Game",
+        "line": 169
+      },
+      {
+        "type": "button",
+        "label": "Controls",
+        "line": 170
+      },
+      {
+        "type": "button",
+        "label": "Settings",
+        "line": 171
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "Arena",
+        "href": "#",
+        "line": 114
+      },
+      {
+        "type": "link",
+        "label": "Sprint",
+        "href": "#",
+        "line": 115
+      },
+      {
+        "type": "link",
+        "label": "Marathon",
+        "href": "#",
+        "line": 116
+      },
+      {
+        "type": "link",
+        "label": "Home",
+        "href": "#",
+        "line": 131
+      },
+      {
+        "type": "link",
+        "label": "Rankings",
+        "href": "#",
+        "line": 135
+      },
+      {
+        "type": "link",
+        "label": "Replays",
+        "href": "#",
+        "line": 139
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 143
+      },
+      {
+        "type": "link",
+        "label": "Play",
+        "href": "#",
+        "line": 178
+      },
+      {
+        "type": "link",
+        "label": "Social",
+        "href": "#",
+        "line": 182
+      },
+      {
+        "type": "link",
+        "label": "Vault",
+        "href": "#",
+        "line": 186
+      },
+      {
+        "type": "link",
+        "label": "Profile",
+        "href": "#",
+        "line": 190
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 119
+      },
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 120
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 149
+      },
+      {
+        "type": "button",
+        "label": "Start Game",
+        "line": 169
+      },
+      {
+        "type": "button",
+        "label": "Controls",
+        "line": 170
+      },
+      {
+        "type": "button",
+        "label": "Settings",
+        "line": 171
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 17,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "fdaf6f13070e4ee98ea90e30f1a01fc8",
+    "screenTitle": "Tetris - Game Over",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "Arena",
+        "href": "#",
+        "line": 147
+      },
+      {
+        "type": "link",
+        "label": "Sprint",
+        "href": "#",
+        "line": 148
+      },
+      {
+        "type": "link",
+        "label": "Marathon",
+        "href": "#",
+        "line": 149
+      },
+      {
+        "type": "link",
+        "label": "Home",
+        "href": "#",
+        "line": 168
+      },
+      {
+        "type": "link",
+        "label": "Rankings",
+        "href": "#",
+        "line": 172
+      },
+      {
+        "type": "link",
+        "label": "Replays",
+        "href": "#",
+        "line": 176
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 180
+      },
+      {
+        "type": "link",
+        "label": "Play",
+        "href": "#",
+        "line": 249
+      },
+      {
+        "type": "link",
+        "label": "Social",
+        "href": "#",
+        "line": 253
+      },
+      {
+        "type": "link",
+        "label": "Vault",
+        "href": "#",
+        "line": 257
+      },
+      {
+        "type": "link",
+        "label": "Profile",
+        "href": "#",
+        "line": 261
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 152
+      },
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 155
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 186
+      },
+      {
+        "type": "button",
+        "label": "Play Again",
+        "line": 236
+      },
+      {
+        "type": "button",
+        "label": "Back to Menu",
+        "line": 240
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "Arena",
+        "href": "#",
+        "line": 147
+      },
+      {
+        "type": "link",
+        "label": "Sprint",
+        "href": "#",
+        "line": 148
+      },
+      {
+        "type": "link",
+        "label": "Marathon",
+        "href": "#",
+        "line": 149
+      },
+      {
+        "type": "link",
+        "label": "Home",
+        "href": "#",
+        "line": 168
+      },
+      {
+        "type": "link",
+        "label": "Rankings",
+        "href": "#",
+        "line": 172
+      },
+      {
+        "type": "link",
+        "label": "Replays",
+        "href": "#",
+        "line": 176
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 180
+      },
+      {
+        "type": "link",
+        "label": "Play",
+        "href": "#",
+        "line": 249
+      },
+      {
+        "type": "link",
+        "label": "Social",
+        "href": "#",
+        "line": 253
+      },
+      {
+        "type": "link",
+        "label": "Vault",
+        "href": "#",
+        "line": 257
+      },
+      {
+        "type": "link",
+        "label": "Profile",
+        "href": "#",
+        "line": 261
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 152
+      },
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 155
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 186
+      },
+      {
+        "type": "button",
+        "label": "Play Again",
+        "line": 236
+      },
+      {
+        "type": "button",
+        "label": "Back to Menu",
+        "line": 240
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 16,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "7f9c38413c86474a89ac0385afba0bde",
+    "screenTitle": "Tetris - Next Piece Queue",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "Arena",
+        "href": "#",
+        "line": 154
+      },
+      {
+        "type": "link",
+        "label": "Sprint",
+        "href": "#",
+        "line": 155
+      },
+      {
+        "type": "link",
+        "label": "Marathon",
+        "href": "#",
+        "line": 156
+      },
+      {
+        "type": "link",
+        "label": "Home",
+        "href": "#",
+        "line": 175
+      },
+      {
+        "type": "link",
+        "label": "Rankings",
+        "href": "#",
+        "line": 179
+      },
+      {
+        "type": "link",
+        "label": "Replays",
+        "href": "#",
+        "line": 183
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 187
+      },
+      {
+        "type": "link",
+        "label": "Play",
+        "href": "#",
+        "line": 306
+      },
+      {
+        "type": "link",
+        "label": "Social",
+        "href": "#",
+        "line": 310
+      },
+      {
+        "type": "link",
+        "label": "Vault",
+        "href": "#",
+        "line": 314
+      },
+      {
+        "type": "link",
+        "label": "Profile",
+        "href": "#",
+        "line": 318
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 159
+      },
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 162
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 193
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "Arena",
+        "href": "#",
+        "line": 154
+      },
+      {
+        "type": "link",
+        "label": "Sprint",
+        "href": "#",
+        "line": 155
+      },
+      {
+        "type": "link",
+        "label": "Marathon",
+        "href": "#",
+        "line": 156
+      },
+      {
+        "type": "link",
+        "label": "Home",
+        "href": "#",
+        "line": 175
+      },
+      {
+        "type": "link",
+        "label": "Rankings",
+        "href": "#",
+        "line": 179
+      },
+      {
+        "type": "link",
+        "label": "Replays",
+        "href": "#",
+        "line": 183
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 187
+      },
+      {
+        "type": "link",
+        "label": "Play",
+        "href": "#",
+        "line": 306
+      },
+      {
+        "type": "link",
+        "label": "Social",
+        "href": "#",
+        "line": 310
+      },
+      {
+        "type": "link",
+        "label": "Vault",
+        "href": "#",
+        "line": 314
+      },
+      {
+        "type": "link",
+        "label": "Profile",
+        "href": "#",
+        "line": 318
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 159
+      },
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 162
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 193
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 14,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  }
+]
