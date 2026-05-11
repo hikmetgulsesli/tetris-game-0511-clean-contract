@@ -1,0 +1,65 @@
+[
+  {
+    "screenId": "e5bd5d8de4d0448dbab29c0649258376",
+    "title": "Tetris - Paused",
+    "componentName": "TetrisPaused",
+    "file": "src/screens/TetrisPaused.tsx",
+    "buttons": 4,
+    "inputs": 0,
+    "links": 0
+  },
+  {
+    "screenId": "a932c22512874205b800729d784edc28",
+    "title": "Tetris - Settings",
+    "componentName": "TetrisSettings",
+    "file": "src/screens/TetrisSettings.tsx",
+    "buttons": 1,
+    "inputs": 0,
+    "links": 0
+  },
+  {
+    "screenId": "3c6fa99d6d0e46b3b0ecd26e10479ad9",
+    "title": "Tetris - Game Board",
+    "componentName": "TetrisGameBoard",
+    "file": "src/screens/TetrisGameBoard.tsx",
+    "buttons": 3,
+    "inputs": 0,
+    "links": 11
+  },
+  {
+    "screenId": "125f2a6a83ad491082c75450d229406f",
+    "title": "Tetris - Controls Help",
+    "componentName": "TetrisControlsHelp",
+    "file": "src/screens/TetrisControlsHelp.tsx",
+    "buttons": 1,
+    "inputs": 0,
+    "links": 0
+  },
+  {
+    "screenId": "1ba839e7129c493c9c0a2b5de4f7887d",
+    "title": "Tetris - Main Menu",
+    "componentName": "TetrisMainMenu",
+    "file": "src/screens/TetrisMainMenu.tsx",
+    "buttons": 6,
+    "inputs": 0,
+    "links": 11
+  },
+  {
+    "screenId": "fdaf6f13070e4ee98ea90e30f1a01fc8",
+    "title": "Tetris - Game Over",
+    "componentName": "TetrisGameOver",
+    "file": "src/screens/TetrisGameOver.tsx",
+    "buttons": 5,
+    "inputs": 0,
+    "links": 11
+  },
+  {
+    "screenId": "7f9c38413c86474a89ac0385afba0bde",
+    "title": "Tetris - Next Piece Queue",
+    "componentName": "TetrisNextPieceQueue",
+    "file": "src/screens/TetrisNextPieceQueue.tsx",
+    "buttons": 3,
+    "inputs": 0,
+    "links": 11
+  }
+]
