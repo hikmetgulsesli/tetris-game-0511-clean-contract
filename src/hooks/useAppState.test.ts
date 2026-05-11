@@ -96,9 +96,11 @@ describe('Tetris Engine', () => {
 
     it('rejects positions overlapping locked cells', () => {
       const board = createEmptyBoard();
-      board[5][5] = 'O';
+      // T piece at (3,2) occupies (4,2), (3,3), (4,3), (5,3)
+      board[3][4] = 'O';
       const piece = createPiece('T');
-      expect(isValidPosition(board, piece, { x: 3, y: 3 }, 0)).toBe(false);
+      piece.position = { x: 3, y: 2 };
+      expect(isValidPosition(board, piece, piece.position, 0)).toBe(false);
     });
   });
 
@@ -399,7 +401,7 @@ describe('Tetris Engine', () => {
             const x = piece.position.x + c;
             const y = ghostY + r;
             if (y >= 0 && y < BOARD_HEIGHT && x >= 0 && x < BOARD_WIDTH) {
-              if (ghostBoard[y][x] === 'ghost') ghostFound = true;
+              if (ghostBoard[y][x] === ('ghost' as typeof ghostBoard[0][0])) ghostFound = true;
             }
           }
         }
